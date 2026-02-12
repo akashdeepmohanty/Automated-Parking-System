@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "Akashdeep Mohanty (PIR Version)",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 48.6, "left": -39, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -207.77, "left": 16, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -58.9, "left": -57.8, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 247.6, "left": 307.2, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -15.2, "left": 386.22, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir2", "top": 32.8, "left": -189.78, "attrs": {} }
+  ],
+  "connections": [
+    [ "lcd1:VSS", "lcd1:K", "green", [] ],
+    [ "lcd1:VDD", "lcd1:A", "violet", [] ],
+    [ "pot1:SIG", "lcd1:V0", "red", [] ],
+    [ "pot1:VCC", "uno:5V", "green", [] ],
+    [ "pot1:GND", "uno:GND.1", "black", [] ],
+    [ "lcd1:RW", "lcd1:VSS", "violet", [] ],
+    [ "lcd1:RS", "uno:2", "white", [] ],
+    [ "lcd1:E", "uno:3", "white", [] ],
+    [ "lcd1:D4", "uno:4", "white", [] ],
+    [ "lcd1:D5", "uno:5", "white", [] ],
+    [ "lcd1:D6", "uno:6", "white", [] ],
+    [ "lcd1:D7", "uno:7", "white", [] ],
+    [ "servo1:PWM", "uno:10", "blue", [] ],
+    [ "servo1:V+", "uno:5V", "blue", [] ],
+    [ "servo1:GND", "uno:GND.4", "black", [] ],
+    [ "uno:5V", "pir2:VCC", "red", [] ],
+    [ "uno:5V", "pir1:VCC", "red", [] ],
+    [ "uno:GND.2", "pir2:GND", "black", [] ],
+    [ "uno:GND.3", "pir1:GND", "black", [] ],
+    [ "uno:8", "pir2:OUT", "green", [] ],
+    [ "uno:9", "pir1:OUT", "limegreen", [] ]
+  ],
+  "dependencies": {}
+}
